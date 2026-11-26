@@ -34,11 +34,11 @@ Astro 7 + React 19 landing page for the Bible app (`../bible-app`). Static outpu
 
 ## Download link
 
-- The app's GitHub Actions release workflow runs on tags `v*`, builds the EAS `preview` APK and attaches `bible-app-<version>.apk` to a GitHub Release.
+- The app's GitHub Actions release workflow runs on tags `v*`, builds the EAS `production` APK and attaches `bible-app-<version>.apk` to a GitHub Release.
 - `src/lib/release.ts` reads the latest release from the GitHub API, picks its APK asset and falls back to `FALLBACK_APK_URL` while no release exists or if the API fails.
 - When the app publishes a release it dispatches `app-release` to this repo. `.github/workflows/sync-release.yml` runs `scripts/sync-release.mjs`, which verifies the new APK URL, rewrites `FALLBACK_APK_URL` and `FALLBACK_VERSION`, runs `npm run build` and commits. It needs a `LANDING_SYNC_TOKEN` secret in `bible-app`: a fine-grained PAT with `Actions: write` on this repo.
 - Do not hardcode the version in the page. `useLatestRelease` updates the labels from the release tag.
-- Verify a release APK link before shipping: `curl -sIL <url> | head` must end in HTTP 200 with `content-type: application/octet-stream`.
+- Verify a release APK link before shipping: `curl -sIL <url> | head` must end in HTTP 200 with `content-type: application/octet-stream` or `application/vnd.android.package-archive` (GitHub release assets use the latter, EAS artifacts the former).
 
 ## Gotchas
 
