@@ -1,7 +1,7 @@
 export const RELEASES_URL = 'https://github.com/Kento24-cpu/bible-app/releases/latest';
 export const FALLBACK_APK_URL =
-  'https://github.com/Kento24-cpu/bible-app/releases/download/v1.0.4/bible-app-1.0.4.apk';
-export const FALLBACK_VERSION = '1.0.4';
+  'https://github.com/Kento24-cpu/bible-app/releases/download/v1.0.5/bible-app-1.0.5.apk';
+export const FALLBACK_VERSION = '1.0.5';
 
 export type Release = {
   url: string;
