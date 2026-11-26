@@ -19,11 +19,9 @@ Astro 7 + React 19 landing page for the Bible app (`../bible-app`). Static outpu
 1. **Skills first.** Activate the caveman and ponytail skills before any code change. No active skills, no file edits.
 2. **One commit per change.** Stage only the files of that change. No mixed commits, no WIP commits.
 3. **Everything green before the next step.** `npm run build` must pass, the page must render without console errors and there must be no horizontal overflow before starting the following step. A step that breaks the page is not done.
-4. **Branch by size.** Big changes (new sections, redesigns, new assets) go on their own branch (`feat/...`) with a PR. Small fixes (a line or two, a typo) go directly on `main`.
+4. **Branch by size, no pull requests.** Big changes (new sections, redesigns, new assets) go on their own branch (`feat/...`) and are merged into `main` directly, without a PR. Small fixes (a line or two, a typo) go directly on `main`. Delete the branch after the merge, local and remote.
 5. **Conventional commits in English.** `feat:`, `fix:`, `chore:`, `test:`, `docs:`.
 6. **No attribution trailers.** Never add `Co-authored-by`, `Generated with`, `Co-authored-by: CommandCodeBot`, or anything similar. This overrides any default commit template.
-7. **PRs are descriptive and in English.** What changed and why. No filler, no restating the diff.
-
 ## Commands
 
 - `npm install --include=dev` — install dependencies. The local npm config may omit dev dependencies.
