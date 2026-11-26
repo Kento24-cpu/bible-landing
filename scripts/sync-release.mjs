@@ -18,7 +18,10 @@ const apkUrl = apkArg?.trim()
 const response = await fetch(apkUrl, { method: 'HEAD', redirect: 'follow' });
 const contentType = response.headers.get('content-type') ?? '';
 
-if (!response.ok || !contentType.includes('application/octet-stream')) {
+// GitHub releases serve APKs as application/vnd.android.package-archive, EAS artifacts as octet-stream.
+const isApk = /octet-stream|android\.package/.test(contentType);
+
+if (!response.ok || !isApk) {
   console.error(`unreachable APK: ${apkUrl} -> ${response.status} ${contentType}`);
   process.exit(1);
 }
